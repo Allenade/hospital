@@ -91,6 +91,8 @@ Use credentials:
 
 The stack includes an Nginx frontend container that serves static assets and proxies `/api/*` to the API service.
 
+If these admin accounts are missing, the API now auto-creates them on startup using `BOOTSTRAP_ADMIN_EMAILS` and `BOOTSTRAP_ADMIN_PASSWORD` (see `docker-compose.yml` / `env.example`). Existing users are not overwritten.
+
 ## Backend Integration Roadmap
 See [BACKEND-MIGRATION.md](#) for detailed API contracts and integration phases.
 

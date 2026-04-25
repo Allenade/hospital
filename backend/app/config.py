@@ -30,3 +30,10 @@ OTP_ALWAYS_REQUIRED = _env("OTP_ALWAYS_REQUIRED", "false").lower() == "true"
 
 RESET_TOKEN_EXPIRES_MINUTES = int(_env("RESET_TOKEN_EXPIRES_MINUTES", "30"))
 RESET_REQUEST_MIN_SECONDS = int(_env("RESET_REQUEST_MIN_SECONDS", "60"))
+
+BOOTSTRAP_ADMIN_EMAILS = [
+    email.strip().lower()
+    for email in _env("BOOTSTRAP_ADMIN_EMAILS", "admin@wardflow.com,wardflowhms@gmail.com").split(",")
+    if email.strip()
+]
+BOOTSTRAP_ADMIN_PASSWORD = _env("BOOTSTRAP_ADMIN_PASSWORD", "password123")
